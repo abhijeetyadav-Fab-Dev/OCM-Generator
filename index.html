@@ -162,6 +162,8 @@
 
         .preview-actions button{width:auto;padding:10px 20px;margin:0;white-space:nowrap}
 
+        .preview-action-btns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+
         .btn-primary{background:var(--brand);color:#fff;border:none;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s}
 
         .btn-primary:hover{background:var(--brand-hover)}
@@ -260,29 +262,31 @@
 
         .history-list{list-style:none;padding:0;margin:0}
 
-        .history-item{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1.5px solid var(--border);border-radius:var(--radius,12px);margin-bottom:8px;transition:all .25s ease;background:var(--bg-container);position:relative;overflow:hidden}
+        .history-item{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border:1px solid var(--border);border-radius:var(--radius-sm,8px);margin-bottom:6px;transition:all .2s ease;background:var(--bg-container);position:relative;cursor:default}
 
-        .history-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--brand,#4f46e5);border-radius:4px 0 0 4px;opacity:0;transition:opacity .2s}
+        .history-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--brand);border-radius:3px 0 0 3px;opacity:0;transition:opacity .2s}
 
-        .history-item:hover{border-color:var(--brand);box-shadow:0 2px 12px var(--shadow);transform:translateY(-1px)}.history-item:hover::before{opacity:1}.history-item-focused{outline:2px solid var(--brand,#7c3aed) !important;outline-offset:-2px;background:rgba(124,58,237,0.08) !important}.history-item-focused::before{opacity:1 !important}.history-item-focused .hi-name{color:var(--brand,#7c3aed) !important}
+        .history-item:hover{border-color:var(--brand);box-shadow:0 1px 6px var(--shadow)}.history-item:hover::before{opacity:1}.history-item-focused{outline:2px solid var(--brand) !important;outline-offset:-1px;background:var(--brand-glow) !important}.history-item-focused::before{opacity:1 !important}.history-item-focused .hi-name{color:var(--brand) !important}
 
-        .history-item .hi-icon{width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:var(--bg-active);border-radius:10px;font-size:18px;flex-shrink:0}
+        .history-item .hi-icon{width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:var(--brand-glow);border-radius:8px;font-size:14px;flex-shrink:0;margin-top:1px}
 
         .history-item .hi-info{flex:1;min-width:0}
 
-        .history-item .hi-name{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text-primary);letter-spacing:-0.01em}
+        .history-item .hi-name{font-weight:600;font-size:13px;color:var(--text-primary);letter-spacing:-0.01em;line-height:1.4}
 
-        .history-item .hi-meta{font-size:12px;color:var(--text-muted);margin-top:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+        .history-item .hi-row{display:flex;align-items:center;gap:8px}
 
-        .history-item .hi-meta .hi-format{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;background:var(--brand-glow);color:var(--brand)}
+        .history-item .hi-meta{font-size:11px;color:var(--text-muted);margin-top:2px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;line-height:1.4}
+
+        .history-item .hi-meta .hi-format{display:inline-flex;align-items:center;padding:2px 7px;border-radius:4px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;background:var(--brand-glow);color:var(--brand)}
 
         .history-item .hi-meta .hi-dot{color:var(--border);font-size:8px}
 
-        .history-item .hi-actions{display:flex;gap:4px;flex-shrink:0}
+        .history-item .hi-actions{display:flex;gap:2px;flex-shrink:0;margin-top:1px}
 
-        .hi-actions button{width:auto;margin:0;padding:7px 10px;font-size:11px;border-radius:8px;transition:all .15s}
+        .hi-actions button{width:auto;margin:0;padding:5px 8px;font-size:10px;border-radius:6px;transition:all .15s}
 
-        .hi-actions button:hover{transform:scale(1.05)}
+        .hi-actions button:hover{transform:scale(1.08);box-shadow:0 1px 4px var(--shadow)}
 
         .history-clear-all{background:var(--danger-bg);color:var(--danger);border:1px solid var(--danger);border-radius:var(--radius-sm,8px);padding:10px 18px;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;width:100%;margin-top:16px}
 
@@ -308,7 +312,7 @@
 
         .history-select-all{font-size:12px}
 
-        @media(max-width:640px){.history-item{padding:12px 14px;gap:10px}.history-item .hi-actions{flex-wrap:wrap}.history-item .hi-name{font-size:13px}.history-shortcuts{display:none}}
+        @media(max-width:640px){.history-item{padding:10px 12px;gap:8px}.history-item .hi-actions{flex-wrap:wrap}.history-item .hi-name{font-size:12px}.history-shortcuts{display:none}.history-item .hi-info{min-width:0}}
 
         .email-section{margin-top:20px;padding:18px;background:var(--bg-secondary);border-radius:var(--radius,12px);border:1px solid var(--border)}
 
@@ -916,7 +920,7 @@
 
                 <div><div class="fab-logo" style="font-size:22px;margin:0;">fabHOTELS</div><h2 style="font-size:15px;margin:4px 0 0;">Letter Preview</h2></div>
 
-                <div style="display:flex;gap:6px">
+                <div class="preview-action-btns">
 
                     <button class="btn-secondary btn-sm" onclick="backToOCMForm()">
 
@@ -1418,7 +1422,7 @@
 
                     <h2 style="margin:0;font-size:15px">NOC Preview</h2>
 
-                    <div style="display:flex;gap:6px">
+                    <div class="preview-action-btns">
 
                         <button class="btn-secondary btn-sm" onclick="backToNOCForm()">
 
@@ -2145,7 +2149,7 @@ document.getElementById('historySearch').addEventListener('input',function(){his
 
 );
 
-function renderHistory(){const history=getHistory(),list=document.getElementById('historyList'),empty=document.getElementById('historyEmpty'),count=document.getElementById('historyCount'),clearAll=document.getElementById('historyClearAll');const filtered=historySearchTerm?history.filter(h=>(h.hotelName||'').toLowerCase().includes(historySearchTerm)||(h.ownerName||'').toLowerCase().includes(historySearchTerm)||(h.city||'').toLowerCase().includes(historySearchTerm)):history;if(historySearchTerm&&filtered.length<history.length){count.textContent=filtered.length+' of '+history.length+' saved OCM'+(history.length!==1?'s':'')}else{count.textContent=history.length+' saved OCM'+(history.length!==1?'s':'')}if(!history.length){empty.style.display='block';list.style.display='none';clearAll.style.display='none';count.textContent='';return}if(filtered.length===0&&history.length>0){empty.innerHTML='<div class="empty-icon">\uD83D\uDD0D</div><p>No matching OCMs found.</p>';empty.style.display='block';list.style.display='none';clearAll.style.display='none';return}empty.innerHTML='<div class="empty-icon">\uD83D\uDCCB</div><p>No saved OCMs yet.<br>Generate an OCM and it will appear here.</p>';empty.style.display='none';list.style.display='block';clearAll.style.display='block';list.innerHTML=filtered.map(item=>{const fl=item.format===1?'Direct':item.format===2?'Forwarded':'Zoho',ts=formatShortDateTime(new Date(item.timestamp));return '<li class="history-item" data-id="'+item.id+'"><input type="checkbox" class="history-item-select" data-id="'+item.id+'"><div class="hi-icon">&#128196;</div><div class="hi-info"><div class="hi-name">'+escHtml(item.hotelName)+'</div><div class="hi-meta"><span class="hi-format">'+fl+'</span><span class="hi-dot">\u00b7</span>'+escHtml(item.ownerName)+'<span class="hi-dot">\u00b7</span>'+ts+'</div></div><div class="hi-actions"><button class="btn-secondary btn-small hist-download" data-id="'+item.id+'">&#11015;</button><button class="btn-secondary btn-small hist-load" data-id="'+item.id+'">&#9998;&#65039;</button><button class="btn-secondary btn-small hist-duplicate" data-id="'+item.id+'">&#128203;</button><button class="btn-danger hist-delete" data-id="'+item.id+'">&#10005;</button></div></li>'}).join('');list.querySelectorAll('.hist-download').forEach(b=>b.addEventListener('click',()=>regenerateFromHistory(parseInt(b.dataset.id))));list.querySelectorAll('.hist-load').forEach(b=>b.addEventListener('click',()=>loadFromHistory(parseInt(b.dataset.id))));list.querySelectorAll('.hist-duplicate').forEach(b=>b.addEventListener('click',()=>duplicateFromHistory(parseInt(b.dataset.id))));list.querySelectorAll('.hist-delete').forEach(b=>b.addEventListener('click',()=>deleteFromHistory(parseInt(b.dataset.id))))
+function renderHistory(){const history=getHistory(),list=document.getElementById('historyList'),empty=document.getElementById('historyEmpty'),count=document.getElementById('historyCount'),clearAll=document.getElementById('historyClearAll');const filtered=historySearchTerm?history.filter(h=>(h.hotelName||'').toLowerCase().includes(historySearchTerm)||(h.ownerName||'').toLowerCase().includes(historySearchTerm)||(h.city||'').toLowerCase().includes(historySearchTerm)):history;if(historySearchTerm&&filtered.length<history.length){count.textContent=filtered.length+' of '+history.length+' saved OCM'+(history.length!==1?'s':'')}else{count.textContent=history.length+' saved OCM'+(history.length!==1?'s':'')}if(!history.length){empty.style.display='block';list.style.display='none';clearAll.style.display='none';count.textContent='';return}if(filtered.length===0&&history.length>0){empty.innerHTML='<div class="empty-icon">\uD83D\uDD0D</div><p>No matching OCMs found.</p>';empty.style.display='block';list.style.display='none';clearAll.style.display='none';return}empty.innerHTML='<div class="empty-icon">\uD83D\uDCCB</div><p>No saved OCMs yet.<br>Generate an OCM and it will appear here.</p>';empty.style.display='none';list.style.display='block';clearAll.style.display='block';list.innerHTML=filtered.map(item=>{const fl=item.format===1?'Direct':item.format===2?'Forwarded':'Zoho',ts=formatShortDateTime(new Date(item.timestamp));return '<li class="history-item" data-id="'+item.id+'"><input type="checkbox" class="history-item-select" data-id="'+item.id+'"><div class="hi-icon">&#128196;</div><div class="hi-info"><div class="hi-row"><span class="hi-name">'+escHtml(item.hotelName)+'</span><span class="hi-format">'+fl+'</span></div><div class="hi-meta">'+escHtml(item.ownerName)+(item.city ? '<span class="hi-dot">·</span>'+escHtml(item.city) : '')+'<span class="hi-dot">·</span>'+ts+'</div></div></div><div class="hi-actions"><button class="btn-secondary btn-small hist-download" data-id="'+item.id+'">&#11015;</button><button class="btn-secondary btn-small hist-load" data-id="'+item.id+'">&#9998;&#65039;</button><button class="btn-secondary btn-small hist-duplicate" data-id="'+item.id+'">&#128203;</button><button class="btn-danger hist-delete" data-id="'+item.id+'">&#10005;</button></div></li>'}).join('');list.querySelectorAll('.hist-download').forEach(b=>b.addEventListener('click',()=>regenerateFromHistory(parseInt(b.dataset.id))));list.querySelectorAll('.hist-load').forEach(b=>b.addEventListener('click',()=>loadFromHistory(parseInt(b.dataset.id))));list.querySelectorAll('.hist-duplicate').forEach(b=>b.addEventListener('click',()=>duplicateFromHistory(parseInt(b.dataset.id))));list.querySelectorAll('.hist-delete').forEach(b=>b.addEventListener('click',()=>deleteFromHistory(parseInt(b.dataset.id))))
 
 // Bulk selection: attach checkbox listeners
 
