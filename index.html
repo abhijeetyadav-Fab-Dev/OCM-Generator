@@ -2131,6 +2131,7 @@ const HISTORY_KEY='ocm-history';
 function getHistory(){try{return JSON.parse(localStorage.getItem(HISTORY_KEY))||[]}catch(e){return[]}}
 
 function saveToHistory(d,fmt){const history=getHistory();history.unshift({id:Date.now(),ownerName:d.ownerName,hotelName:d.hotelName,address:d.address,city:d.city,ownerEmail:d.ownerEmail,ownerPhone:d.ownerPhone,emailSubject:d.emailSubject,recipientName:d.recipientName,recipientEmail:d.recipientEmail,authDate:d.dateStr,format:fmt,timestamp:new Date().toISOString()});if(history.length>50)history.length=50;localStorage.setItem(HISTORY_KEY,JSON.stringify(history))}
+function saveBulkToHistory(list,fmt){const history=getHistory();const ts=new Date().toISOString();list.forEach(d=>{history.unshift({id:Date.now(),ownerName:d.ownerName,hotelName:d.hotelName,address:d.address,city:d.city,ownerEmail:d.ownerEmail,ownerPhone:d.ownerPhone,emailSubject:d.emailSubject,recipientName:d.recipientName,recipientEmail:d.recipientEmail,authDate:d.dateStr,format:fmt,timestamp:ts})});if(history.length>50)history.length=50;localStorage.setItem(HISTORY_KEY,JSON.stringify(history))}
 
 let historySearchTerm='';
 
@@ -2591,8 +2592,8 @@ function loadSampleBulkOCMData() {
             _format: format
         });
         bulkOcmDataList.push(d);
-        saveToHistory(d, format);
     });
+    saveBulkToHistory(bulkOcmDataList, format);
     document.getElementById('csvMappingSection').style.display = 'none';
     document.getElementById('csvPreviewTable').style.display = 'none';
     document.getElementById('bulkOcmPreviewPanel').style.display = 'block';
@@ -3981,11 +3982,19 @@ function initUndoRedo() {
 
     originalEditValues = {};
 
-    document.querySelectorAll("#ocmPreviewContent .noc-editable, #nocPreview .noc-editable, #bulkNocPreviewContainer .noc-editable, #bulkOcmPreviewContainer .noc-editable").forEach((el, i) => {
+    // Only query visible containers to reduce DOM traversal
+    var selectors = [];
+    if (document.getElementById('ocmPreviewContent').offsetParent !== null) selectors.push('#ocmPreviewContent .noc-editable');
+    if (document.getElementById('nocPreview') && document.getElementById('nocPreview').offsetParent !== null) selectors.push('#nocPreview .noc-editable');
+    if (document.getElementById('bulkNocPreviewContainer').offsetParent !== null) selectors.push('#bulkNocPreviewContainer .noc-editable');
+    if (document.getElementById('bulkOcmPreviewContainer').offsetParent !== null) selectors.push('#bulkOcmPreviewContainer .noc-editable');
+    if (selectors.length) {
+        document.querySelectorAll(selectors.join(', ')).forEach((el, i) => {
 
-        originalEditValues[i] = el.textContent;
+            originalEditValues[i] = el.textContent;
 
-    });
+        });
+    }
 
     pushEditState();
 
