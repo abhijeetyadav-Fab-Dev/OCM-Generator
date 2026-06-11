@@ -179,14 +179,14 @@
         .action-more-btn.open[data-tooltip]::after,.action-more-btn.open[data-tooltip]::before{opacity:0!important}
         .action-more-btn .caret{font-size:8px;transition:transform .15s}
         .action-more-btn.open .caret{transform:rotate(180deg)}
-        .action-dropdown{position:absolute;top:100%;right:0;margin-top:4px;background:var(--bg-container);border:1px solid var(--border);border-radius:8px;box-shadow:0 4px 16px var(--shadow-strong);z-index:100;min-width:180px;max-width:calc(100vw - 32px);padding:4px;display:none;animation:dropdownFadeIn .15s ease}
+        .action-dropdown{position:absolute;top:100%;right:0;margin-top:4px;background:var(--bg-container);border:1px solid var(--border);border-radius:8px;box-shadow:0 4px 16px var(--shadow-strong);z-index:100;min-width:180px;max-width:calc(100vw - 24px);padding:4px;display:none;animation:dropdownFadeIn .15s ease}
         .action-dropdown.show{display:block}
         @keyframes dropdownFadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
         .action-dropdown button{display:flex;align-items:center;gap:8px;width:100%;padding:8px 12px;border:none;border-radius:6px;background:transparent;color:var(--text-primary);font-size:12px;font-weight:500;cursor:pointer;transition:background .1s;text-align:left}
         .action-dropdown button:hover{background:var(--bg-hover);color:var(--brand)}
         .action-dropdown button:disabled{opacity:.4;cursor:not-allowed}
         .action-dropdown .dropdown-sep{height:1px;background:var(--border);margin:4px 8px}
-        @media(max-width:640px){.action-dropdown{min-width:160px}}
+        @media(max-width:640px){.action-dropdown{min-width:150px;max-width:calc(100vw - 24px);font-size:11px}.preview-action-btns{flex-wrap:wrap;gap:6px}.action-more-wrapper{flex:0 0 auto}.btn-success.btn-sm,.btn-secondary.btn-sm{padding:6px 10px;font-size:11px}.action-more-btn{padding:6px 10px;font-size:11px}}
         .btn-primary{background:var(--brand);color:#fff;border:none;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s}
 
         .btn-primary:hover{background:var(--brand-hover)}
@@ -365,7 +365,7 @@
 
         @media(max-width:640px){body{padding:12px;align-items:flex-start}.container{padding:20px;margin-top:8px;border-radius:10px}h1{font-size:20px}.fab-logo{font-size:22px}.format-selector{flex-direction:column;gap:8px}.format-option{padding:10px}.row{flex-direction:column;gap:0}.row .form-group{flex:none}.datetime-combo{flex-direction:column}.datetime-combo input[type="date"]{flex:none;width:100%}.datetime-combo .time-picker{flex:none;width:100%}.time-picker{flex-wrap:wrap}.ampm-btn{padding:10px 14px}.preview-header{flex-direction:column}.preview-actions{width:100%}.preview-actions button{flex:1;text-align:center}.preview-frame{height:420px}.preview-frame-wrapper{min-height:300px}.tab-btn{padding:8px 10px;font-size:12px}.template-grid{grid-template-columns:1fr}.csv-actions{flex-direction:column}.csv-actions button{width:100%}.email-actions{flex-direction:column}.email-actions button{width:100%}.template-actions{flex-direction:column}.template-actions button,.template-actions label{width:100%}}
 
-        @media(max-width:400px){.container{padding:16px;border-radius:8px}input,textarea,select{padding:10px;font-size:16px}button{padding:12px;font-size:15px}.preview-actions{flex-direction:column}.preview-frame{height:340px}}
+        @media(max-width:400px){.container{padding:16px;border-radius:8px}input,textarea,select{padding:10px;font-size:16px}button{padding:12px;font-size:15px}.preview-actions{flex-direction:column}.preview-frame{height:340px}.preview-action-btns{gap:4px}.action-more-btn{padding:5px 8px;font-size:10px}}
 
         @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important}}
 
