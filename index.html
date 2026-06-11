@@ -285,7 +285,7 @@
 
         .history-list{list-style:none;padding:0;margin:0}
 
-        .history-item{display:flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid var(--border);border-radius:var(--radius-sm,8px);margin-bottom:4px;transition:all .2s ease;background:var(--bg-container);position:relative;cursor:default}
+        .history-item{display:flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid var(--border);border-radius:var(--radius-sm,8px);margin-bottom:4px;transition:all .2s ease;background:var(--bg-container);position:relative;cursor:default;overflow:hidden;min-width:0}
 
         .history-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--brand);border-radius:3px 0 0 3px;opacity:0;transition:opacity .2s}
 
@@ -337,7 +337,7 @@
 
         .history-select-all{font-size:12px}
 
-        @media(max-width:640px){.history-item{padding:10px 12px;gap:8px}.history-item .hi-actions{flex-wrap:wrap}.history-item .hi-name{font-size:12px}.history-shortcuts{display:none}.history-item .hi-info{min-width:0}}
+        @media(max-width:640px){.history-item{padding:10px 12px;gap:8px}.history-item .hi-actions{flex-wrap:wrap}.history-item .hi-name{font-size:12px}.history-shortcuts{display:none}.history-item .hi-info{min-width:0;overflow:hidden}}
 
         .history-pagination{display:flex;align-items:center;justify-content:center;gap:6px;margin:16px 0 8px;flex-wrap:wrap}.history-pagination button{width:auto;margin:0;padding:6px 12px;font-size:12px;border-radius:6px;border:1px solid var(--border);background:var(--bg-container);color:var(--text-secondary);cursor:pointer;transition:all .15s;font-weight:600}.history-pagination button:hover:not(:disabled){background:var(--bg-hover);border-color:var(--brand);color:var(--brand)}.history-pagination button:disabled{opacity:.4;cursor:not-allowed}.history-pagination button.active{background:var(--brand);color:#fff;border-color:var(--brand)}.history-pagination .page-info{font-size:11px;color:var(--text-muted);padding:0 8px;white-space:nowrap}
 
@@ -669,6 +669,12 @@
 
 .field-error{color:#dc2626;font-size:11px;margin-top:2px;min-height:14px}.skip-link{position:absolute;top:-100%;left:0;background:var(--primary,#1a1a4e);color:#fff;padding:12px 20px;z-index:10000;font-weight:600;text-decoration:none;border-radius:0 0 8px 0;transition:top .2s}.skip-link:focus{top:0}.form-fieldset{border:1.5px solid var(--border);border-radius:var(--radius,12px);padding:20px;margin:0 0 18px;min-width:0;background:var(--bg-container);transition:border-color .2s}.form-fieldset legend{font-size:13px;font-weight:700;color:var(--brand);padding:0 8px;margin-bottom:14px;letter-spacing:-0.01em}
 
+.pdf-loading-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;pointer-events:none}
+.pdf-loading-overlay.show{opacity:1;pointer-events:auto}
+.pdf-loading-spinner{width:52px;height:52px;border:4px solid rgba(255,255,255,0.25);border-top-color:#fff;border-radius:50%;animation:pdfSpin .8s linear infinite;margin-bottom:18px}
+@keyframes pdfSpin{to{transform:rotate(360deg)}}
+.pdf-loading-text{color:#fff;font-size:15px;font-weight:600;letter-spacing:-0.01em;text-shadow:0 1px 4px rgba(0,0,0,0.3)}
+.pdf-loading-sub{color:rgba(255,255,255,0.75);font-size:12px;margin-top:6px}
 </style>
 
 </head>
@@ -1692,7 +1698,10 @@
 
 </div>
 
+<div id="pdfLoadingOverlay" class="pdf-loading-overlay" aria-live="assertive" aria-label="Generating PDF"><div class="pdf-loading-spinner"></div><div class="pdf-loading-text">Generating PDF...</div><div class="pdf-loading-sub">Please wait, this may take a moment</div></div>
 <script>
+function showLoading(t){var o=document.getElementById("pdfLoadingOverlay");if(o&&t){o.querySelector(".pdf-loading-text").textContent=t}if(o){o.classList.add("show")}}function hideLoading(){var o=document.getElementById("pdfLoadingOverlay");if(o){o.classList.remove("show");o.querySelector(".pdf-loading-text").textContent="Generating PDF..."}}
+
 
 const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 
@@ -4192,6 +4201,7 @@ function redoNOCEdit() { redoEdit(); }
     }
 
 function downloadAllBulkNOCs() {
+showLoading("Generating bulk NOC PDFs...");
     downloadBulkPDFs({
         dataList: bulkNocDataList,
         docType: 'NOC',
@@ -4204,10 +4214,11 @@ function downloadAllBulkNOCs() {
         pdfGenFn: function(doc, d) {
             generateNOCForPDF(doc, d);
         }
-    });
+    }).finally(hideLoading);
 }
 
 function downloadAllBulkOCMs() {
+showLoading("Generating bulk OCM PDFs...");
     downloadBulkPDFs({
         dataList: bulkOcmDataList,
         docType: 'OCM',
@@ -4223,7 +4234,7 @@ function downloadAllBulkOCMs() {
             else if (fmt === 2) generateFormat2(doc, d);
             else generateFormat3(doc, d);
         }
-    });
+    }).finally(hideLoading);
 }
 
     function undoBulkOCMEdit() { undoEdit(); }
@@ -4240,7 +4251,10 @@ function downloadAllBulkOCMs() {
 
 /* Single OCM: Save already-generated jsPDF document */
 
-function downloadOCMPDF(){
+function downloadOCMPDF{
+showLoading("Generating OCM PDF...");
+try{
+
 
     if(generatedDoc){
 
@@ -4254,13 +4268,18 @@ function downloadOCMPDF(){
 
     }
 
+
+}finally{hideLoading()}
 }
 
 
 
 /* Single NOC: Generate and download NOC as PDF */
 
-function downloadNOCPDF(){
+function downloadNOCPDF{
+showLoading("Generating NOC PDF...");
+try{
+
 
     var {jsPDF} = window.jspdf;
 
@@ -4514,13 +4533,18 @@ function downloadNOCPDF(){
 
     showToast('NOC PDF downloaded!');
 
+
+}finally{hideLoading()}
 }
 
 
 
 /* Bulk OCM: Download current document as PDF */
 
-function downloadCurrentBulkOCMPDF(){
+function downloadCurrentBulkOCMPDF{
+showLoading("Generating PDF...");
+try{
+
 
     if(typeof bulkOcmDataList === 'undefined' || !bulkOcmDataList || bulkOcmDataList.length === 0){
 
@@ -4552,13 +4576,18 @@ function downloadCurrentBulkOCMPDF(){
 
     showToast('Bulk OCM PDF downloaded!');
 
+
+}finally{hideLoading()}
 }
 
 
 
 /* Bulk NOC: Download current document as PDF */
 
-function downloadCurrentBulkNOCPDF(){
+function downloadCurrentBulkNOCPDF{
+showLoading("Generating PDF...");
+try{
+
     if(typeof bulkNocDataList === 'undefined' || !bulkNocDataList || bulkNocDataList.length === 0){
         showToast('No bulk NOC data available');
         return;
@@ -4571,6 +4600,8 @@ function downloadCurrentBulkNOCPDF(){
     generateNOCForPDF(doc, d);
     doc.save('FabHotel ' + (d.hotelName || 'NOC') + ' NOC.pdf');
     showToast('Bulk NOC PDF downloaded!');
+
+}finally{hideLoading()}
 }
 
 
