@@ -164,9 +164,15 @@
 
         .preview-action-btns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 
-        .action-more-wrapper{position:relative;display:inline-flex}
+        .action-more-wrapper{position:relative;display:inline-flex;overflow:visible}
         .action-more-btn{display:inline-flex;align-items:center;gap:4px;padding:7px 14px;border:1px solid var(--border);border-radius:6px;background:var(--bg-secondary);color:var(--text-secondary);font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap}
         .action-more-btn:hover{background:var(--bg-hover);border-color:var(--border-hover);color:var(--text-primary)}
+        .action-more-btn{position:relative}
+        .action-more-btn[data-tooltip]::after{content:attr(data-tooltip);position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--text-primary);color:var(--bg-container);padding:6px 12px;border-radius:6px;font-size:11px;font-weight:500;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s ease;z-index:200;box-shadow:0 2px 8px var(--shadow-strong);letter-spacing:0.01em;line-height:1.4}
+        .action-more-btn[data-tooltip]:hover::after{opacity:1}
+        .action-more-btn[data-tooltip]::before{content:'';position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:var(--text-primary);pointer-events:none;opacity:0;transition:opacity .2s ease;z-index:200}
+        .action-more-btn[data-tooltip]:hover::before{opacity:1}
+        .action-more-btn.open[data-tooltip]::after,.action-more-btn.open[data-tooltip]::before{opacity:0!important}
         .action-more-btn .caret{font-size:8px;transition:transform .15s}
         .action-more-btn.open .caret{transform:rotate(180deg)}
         .action-dropdown{position:absolute;top:100%;right:0;margin-top:4px;background:var(--bg-container);border:1px solid var(--border);border-radius:8px;box-shadow:0 4px 16px var(--shadow-strong);z-index:100;min-width:180px;max-width:calc(100vw - 32px);padding:4px;display:none;animation:dropdownFadeIn .15s ease}
@@ -941,7 +947,7 @@
                         Back
                     </button>
                     <div class="action-more-wrapper">
-                        <button class="action-more-btn" onclick="toggleActionDropdown(this)" title="More actions">&#8943; More <span class="caret">&#9660;</span></button>
+                        <button class="action-more-btn" onclick="toggleActionDropdown(this)" title="More actions" data-tooltip="Reset | Changes | Undo | Redo | Download All" data-tooltip="Reset | Changes | Undo | Redo | Download Text | Copy Text">&#8943; More <span class="caret">&#9660;</span></button>
                         <div class="action-dropdown">
                             <button onclick="closeAllDropdowns();resetOCMFields()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Reset</button>
                             <button onclick="closeAllDropdowns();showDiffView()" title="Show changes comparison"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M21 3l-7 7"/><path d="M3 3l7 7"/></svg>Changes</button>
