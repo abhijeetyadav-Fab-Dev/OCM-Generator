@@ -285,7 +285,7 @@
 
         .history-list{list-style:none;padding:0;margin:0}
 
-        .history-item{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border:1px solid var(--border);border-radius:var(--radius-sm,8px);margin-bottom:6px;transition:all .2s ease;background:var(--bg-container);position:relative;cursor:default}
+        .history-item{display:flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid var(--border);border-radius:var(--radius-sm,8px);margin-bottom:4px;transition:all .2s ease;background:var(--bg-container);position:relative;cursor:default}
 
         .history-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--brand);border-radius:3px 0 0 3px;opacity:0;transition:opacity .2s}
 
@@ -293,11 +293,11 @@
 
         .history-item .hi-icon{width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:var(--brand-glow);border-radius:8px;font-size:14px;flex-shrink:0;margin-top:1px}
 
-        .history-item .hi-info{flex:1;min-width:0}
+        .history-item .hi-info{flex:1;min-width:0;overflow:hidden}
 
-        .history-item .hi-name{font-weight:600;font-size:13px;color:var(--text-primary);letter-spacing:-0.01em;line-height:1.4}
+        .history-item .hi-name{font-weight:600;font-size:13px;color:var(--text-primary);letter-spacing:-0.01em;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
 
-        .history-item .hi-row{display:flex;align-items:center;gap:8px}
+        .history-item .hi-row{display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden}
 
         .history-item .hi-meta{font-size:11px;color:var(--text-muted);margin-top:2px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;line-height:1.4}
 
@@ -305,11 +305,13 @@
 
         .history-item .hi-meta .hi-dot{color:var(--border);font-size:8px}
 
-        .history-item .hi-actions{display:flex;gap:2px;flex-shrink:0;margin-top:1px}
+        .history-item .hi-actions{display:flex;gap:2px;flex-shrink:0;margin-top:0;align-self:center}
 
         .hi-actions button{width:auto;margin:0;padding:5px 8px;font-size:10px;border-radius:6px;transition:all .15s}
 
         .hi-actions button:hover{transform:scale(1.08);box-shadow:0 1px 4px var(--shadow)}
+
+        .history-item .history-item-select{flex-shrink:0;width:16px;height:16px;cursor:pointer;accent-color:var(--brand)}
 
         .history-clear-all{background:var(--danger-bg);color:var(--danger);border:1px solid var(--danger);border-radius:var(--radius-sm,8px);padding:10px 18px;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;width:100%;margin-top:16px}
 
