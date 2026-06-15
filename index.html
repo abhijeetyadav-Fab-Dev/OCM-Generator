@@ -1099,6 +1099,12 @@
 
             <div id="csvResults" class="csv-results"></div>
 
+        
+
+
+
+        </div>
+
         <!-- Bulk OCM Preview Panel -->
 
         <div id="bulkOcmPreviewPanel" style="display:none">
@@ -1155,8 +1161,6 @@
         </div>
 
 
-
-        </div>
 
     </div>
 
@@ -4269,7 +4273,7 @@ showLoading("Generating bulk NOC PDFs...",dataList.length);
 }
 
 function downloadAllBulkOCMs() {
-showLoading("Generating bulk OCM PDFs...",dataList.length);
+showLoading("Generating bulk OCM PDFs...",bulkOcmDataList.length);
     downloadBulkPDFs({
         dataList: bulkOcmDataList,
         docType: 'OCM',
