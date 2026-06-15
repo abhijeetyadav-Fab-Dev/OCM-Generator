@@ -2922,7 +2922,7 @@ function generateNOC(){
 
     const dateObj=new Date(d.date);
 
-    const formattedDate=dateObj.getDate().toString().padStart(2,'0')+'th '+dateObj.toLocaleString('en-US',{month:'long'})+' '+dateObj.getFullYear();
+    var _d=dateObj.getDate(),_s=(_d===1||_d===21||_d===31)?'st':(_d===2||_d===22)?'nd':(_d===3||_d===23)?'rd':'th';const formattedDate=_d+_s+' '+dateObj.toLocaleString('en-US',{month:'long'})+' '+dateObj.getFullYear();
 
     const exhibit=d.exhibit.toUpperCase().replace(/EXHIBIT\s*/,'EXHIBIT-');
 
@@ -2946,11 +2946,9 @@ const html=`<div class="noc-exhibit">${h(exhibit)}</div>
 
 <p contenteditable="true" class="noc-editable">I shall inform the OTA partner with formal written notification on OTA partner registered email or mailing address, if in future we wish to discontinue our management contract with M/s ${h(d.companyName)} on Online sales channels in India.</p>
 
-</div> in future we wish to discontinue our management contract with M/s ${h(d.companyName)} on Online sales channels in India.</p>
-
 </div>
 
-<div class="noc-section-title">Distribution Company Details</div>
+
 
 <div class="noc-detail-row"><span class="noc-detail-label">Name of the distribution (appointed) company:</span><span class="noc-detail-value noc-editable" contenteditable="true" data-field="companyName">${h(d.companyName)}</span></div>
 
@@ -2960,7 +2958,7 @@ const html=`<div class="noc-exhibit">${h(exhibit)}</div>
 
 <div class="noc-detail-row"><span class="noc-detail-label">Website:</span><span class="noc-detail-value noc-editable" contenteditable="true" data-field="companyWebsite">${h(d.companyWebsite)}</span></div>
 
-<div class="noc-section-title">Hotel Details</div>
+
 
 <div class="noc-detail-row"><span class="noc-detail-label">Name of Hotel:</span><span class="noc-detail-value noc-editable" contenteditable="true" data-field="hotelName">${h(d.hotelName)}</span></div>
 
@@ -3613,76 +3611,83 @@ function generateNOCForPDF(doc, d) {
     var bodyWidth = pageWidth - (mg * 2);
     var y = 20;
     function addDet(label, val) {
-        if (val) { doc.setFont('helvetica','bold'); doc.text(label+': ', mg, y); doc.setFont('helvetica','normal'); doc.text(String(val), mg+45, y); y += 5.5; }
+        if (val) { doc.setFont('helvetica','bold'); doc.text(label + ': ', mg, y); doc.setFont('helvetica','normal'); doc.text(String(val), mg + 45, y); y += 5.5; }
     }
-    doc.setFontSize(14);
-    doc.setFont('helvetica', 'bold');
-    doc.text('NO OBJECTION CERTIFICATE', pageWidth / 2, y, {align: 'center'});
-    y += 10;
+    // Company info header at top
     doc.setFontSize(10);
+    doc.setFont('helvetica', 'bold');
+    doc.text('Name of the distribution (appointed) company:', mg, y);
+    doc.setFont('helvetica', 'normal');
+    doc.text(String(d.companyName || 'Travelstack Tech Limited'), mg + 75, y);
+    y += 6;
+    doc.setFont('helvetica', 'bold');
+    doc.text('Name of the owner:', mg, y);
+    doc.setFont('helvetica', 'normal');
+    doc.text(String(d.ownerName || ''), mg + 75, y);
+    y += 6;
+    doc.setFont('helvetica', 'bold');
+    doc.text('Phone:', mg, y);
+    doc.setFont('helvetica', 'normal');
+    doc.text(String(d.companyPhone || ''), mg + 75, y);
+    y += 6;
+    doc.setFont('helvetica', 'bold');
+    doc.text('Email:', mg, y);
+    doc.setFont('helvetica', 'normal');
+    doc.text(String(d.companyEmail || ''), mg + 75, y);
+    y += 6;
+    doc.setFont('helvetica', 'bold');
+    doc.text('Website:', mg, y);
+    doc.setFont('helvetica', 'normal');
+    doc.text(String(d.companyWebsite || ''), mg + 75, y);
+    y += 14;
+    // Exhibit
+    doc.setFontSize(10);
+    doc.setFont('helvetica', 'bold');
     doc.text(d.exhibit || 'EXHIBIT-1', pageWidth / 2, y, {align: 'center'});
     y += 12;
+    // Date
     if (d.date) {
         doc.setFont('helvetica', 'normal');
-        doc.text('Date: ' + d.date, mg, y);
+        var dateObj = new Date(d.date);
+        var day = dateObj.getDate();
+        var suffix = (day === 1 || day === 21 || day === 31) ? 'st' : (day === 2 || day === 22) ? 'nd' : (day === 3 || day === 23) ? 'rd' : 'th';
+        var monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+        var formattedDate = day + suffix + ' ' + monthNames[dateObj.getMonth()] + ' ' + dateObj.getFullYear();
+        doc.text('Date: ' + formattedDate + '.', mg, y);
         y += 12;
     }
+    // Salutation
     doc.setFont('helvetica', 'bold');
-    doc.text('To Whom It May Concern,', mg, y);
-    y += 10;
+    doc.text('TO WHOM SO EVER IT MAY CONCERN', mg, y);
+    y += 12;
+    // Body paragraph 1
     doc.setFont('helvetica', 'normal');
-    var p1 = 'I, the undersigned, ' + (d.ownerName||'') + ', ' + (d.designation||'') + ' of ' + (d.hotelName||'') + ', located at ' + (d.address||'') + (d.lat ? ', GPS Coordinates: ' + d.lat + ', ' + d.long : '') + ', do hereby certify that I have no objection to ' + (d.companyName||'') + ' (including but not limited to their brands such as FabHotels) for the listing and distribution of room inventory and rates of my property on various Online Travel Agencies (OTAs) and other distribution channels.';
+    var p1 = 'I, ' + (d.ownerName || '') + ', Owner of the ' + (d.hotelName || '') + ' wish to inform all OTA partners, that I have appointed M/s ' + (d.companyName || '') + ' to manage our distribution of Inventory, rates & hotel information on Online sales channels in India.';
     var l1 = doc.splitTextToSize(p1, bodyWidth);
     doc.text(l1, mg, y);
-    y += l1.length * 5 + 5;
-    var p2 = 'I further authorize ' + (d.companyName||'') + ' to manage the online distribution of my property including but not limited to: listing on OTAs, managing rates and inventory, responding to guest queries, and managing reviews and ratings across platforms.';
+    y += l1.length * 5 + 8;
+    // Body paragraph 2
+    var p2 = 'All booking, confirmations, reconfirmations, updating information, receiving & settlement of payments, cancellations & refunds will be managed by M/s ' + (d.companyName || '') + ' on Online sales channels in India.';
     var l2 = doc.splitTextToSize(p2, bodyWidth);
     doc.text(l2, mg, y);
-    y += l2.length * 5 + 5;
-    var p3 = 'This authorization is valid from the date of this letter and shall remain in effect until revoked in writing by either party.';
+    y += l2.length * 5 + 8;
+    // Body paragraph 3
+    var p3 = 'I shall inform the OTA partner with formal written notification on OTA partner registered email or mailing address, if in future we wish to discontinue our management contract with M/s ' + (d.companyName || '') + ' on Online sales channels in India.';
     var l3 = doc.splitTextToSize(p3, bodyWidth);
     doc.text(l3, mg, y);
     y += l3.length * 5 + 10;
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(11);
-    doc.text('Property Details:', mg, y);
-    y += 7;
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(10);
-    addDet('Hotel Name', d.hotelName);
-    addDet('Address', d.address);
-    addDet('Owner', d.ownerName);
-    addDet('Designation', d.designation);
+    // Flat details list
+    addDet('Name of Hotel', d.hotelName);
+    addDet('Address of Hotel', d.address);
+    addDet('Name of Hotel Company', d.hotelCompany || d.hotelName);
+    addDet('Designation (Person Signing the NOC)', d.designation);
+    addDet('Name (Person signing the NOC)', d.ownerName);
     addDet('Mobile', d.mobile);
-    addDet('Phone', d.phone);
+    addDet('Phone Landline', d.phone || d.mobile);
     addDet('Email', d.email);
     addDet('Website', d.website);
-    y += 5;
-    doc.setFont('helvetica','bold');
-    doc.setFontSize(11);
-    doc.text('Distribution Company Details:', mg, y);
-    y += 7;
-    doc.setFont('helvetica','normal');
-    doc.setFontSize(10);
-    addDet('Company', d.companyName);
-    addDet('Phone', d.companyPhone);
-    addDet('Email', d.companyEmail);
-    addDet('Website', d.companyWebsite);
-    y += 10;
-    if (y > 250) { doc.addPage(); y = 20; }
-    doc.setFont('helvetica','normal');
-    doc.text('Sincerely,', mg, y);
-    y += 12;
-    doc.setFont('helvetica','bold');
-    doc.text(d.ownerName || '', mg, y);
-    y += 5;
-    doc.setFont('helvetica','normal');
-    if (d.designation) doc.text(d.designation, mg, y);
-    y += 5;
-    if (d.mobile) doc.text('Mobile: ' + d.mobile, mg, y);
-    doc.setFontSize(7);
-    doc.setTextColor(150,150,150);
-    doc.text('Generated by FabHotels OCM Generator', mg, 285);
+    addDet('Property Latitude', d.lat);
+    addDet('Property Longitude', d.long);
 }
 
 
