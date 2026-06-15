@@ -2218,7 +2218,7 @@ csvDropZone.addEventListener('drop',e=>{e.preventDefault();csvDropZone.classList
 
 csvFileInput.addEventListener('change',()=>{if(csvFileInput.files[0])parseCSV(csvFileInput.files[0])});
 
-function parseCSV(file){const reader=new FileReader();reader.onload=function(e){const text=e.target.result,lines=text.split(/\r?\n/).filter(l=>l.trim());if(lines.length<2){showToast('CSV must have a header row and at least one data row');return}csvHeaders=parseCSVLine(lines[0]);
+function parseCSV(file){const reader=new FileReader();reader.onload=function(e){const text=e.target.result,lines=text.split(/\r?\n/).filter(l=>l.trim());if(lines.length<2){showToast('CSV must have a header row and at least one data row');return}csvHeaders=parseCSVLine(lines[0]).map(h=>h.charCodeAt(0)===0xFEFF?h.slice(1):h);
 
         const detectedFormat=detectCSVFormat(csvHeaders);
 
@@ -2538,7 +2538,7 @@ const FIELD_MAP=[{key:'ownerName',label:'Owner Name *',required:true,aliases:['o
 
 function autoMatchColumn(csvCol){const lower=csvCol.toLowerCase().trim();let bestKey='',bestLen=0;for(const fm of FIELD_MAP){for(const a of fm.aliases){if(lower.includes(a)&&a.length>bestLen){bestKey=fm.key;bestLen=a.length}}}return bestKey}
 
-function showCSVMapping(){const section=document.getElementById('csvMappingSection'),fieldsDiv=document.getElementById('csvMappingFields');section.style.display='block';let html='<div class="csv-table-wrapper" style="max-height:200px;"><table class="csv-table"><thead><tr><th>CSV Column</th><th>&rarr; Map to OCM Field</th></tr></thead><tbody>';csvHeaders.forEach(h=>{const matched=autoMatchColumn(h);html+='<tr><td style="font-weight:600;">'+escHtml(h)+'</td><td><select class="csv-map-select" data-csv-col="'+escHtml(h)+'"><option value="">-- Skip --</option>';FIELD_MAP.forEach(f=>{html+='<option value="'+f.key+'" '+(matched===f.key?'selected':'')+'>'+f.label+'</option>'});html+='</select></td></tr>'});html+='</tbody></table></div>';fieldsDiv.innerHTML=html}
+function showCSVMapping(){const section=document.getElementById('csvMappingSection'),fieldsDiv=document.getElementById('csvMappingFields');section.style.display='block';let html='<div class="csv-table-wrapper" style="max-height:200px;"><table class="csv-table"><thead><tr><th>CSV Column</th><th>&rarr; Map to OCM Field</th></tr></thead><tbody>';csvHeaders.forEach(h=>{const matched=autoMatchColumn(h);html+='<tr><td style="font-weight:600;">'+escHtml(h)+'</td><td><select class="csv-map-select" data-csv-col="'+escHtml(h)+'"><option value="">-- Skip --</option>';FIELD_MAP.forEach(f=>{html+='<option value="'+f.key+'" '+(matched===f.key?'selected':'')+'>'+f.label+'</option>'});html+='</select></td></tr>'});html+='</tbody></table></div>';fieldsDiv.innerHTML=html;fieldsDiv.querySelectorAll('.csv-map-select').forEach(function(sel){var m=autoMatchColumn(sel.dataset.csvCol);if(m)sel.value=m})}
 
 function showCSVPreview(){const w=document.getElementById('csvPreviewTable');if(!csvData.length){w.style.display='none';return}w.style.display='block';let html='<table class="csv-table"><thead><tr>';csvHeaders.forEach(h=>{html+='<th>'+escHtml(h)+'</th>'});html+='</tr></thead><tbody>';csvData.slice(0,10).forEach(row=>{html+='<tr>';csvHeaders.forEach(h=>{html+='<td title="'+escHtml(row[h])+'">'+escHtml(row[h])+'</td>'});html+='</tr>'});if(csvData.length>10)html+='<tr><td colspan="'+csvHeaders.length+'" style="text-align:center;color:var(--text-muted);">... and '+(csvData.length-10)+' more rows</td></tr>';html+='</tbody></table>';w.innerHTML=html}
 
