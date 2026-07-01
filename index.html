@@ -416,9 +416,9 @@
 
 
 
-.noc-editable{background:rgba(124,124,255,.06);border:1px dashed rgba(124,124,255,.3);border-radius:3px;padding:1px 4px;cursor:text;transition:all .2s;min-width:60px;display:inline-block}.noc-editable:hover{background:rgba(124,124,255,.12);border-color:rgba(124,124,255,.5)}.noc-editable:focus{outline:none;background:rgba(124,124,255,.15);border-color:rgba(124,124,255,.7);box-shadow:0 0 0 2px rgba(124,124,255,.15)}
+.noc-editable{cursor:text;transition:all .2s;display:inline;border-bottom:1px dashed transparent;outline:none}.noc-editable:hover{border-bottom-color:rgba(124,124,255,.5);background:rgba(124,124,255,.05)}.noc-editable:focus{border-bottom-color:rgba(124,124,255,.7);background:rgba(124,124,255,.1)}
 
-.noc-editable.edited{position:relative;background:rgba(251,191,36,.08);border-color:rgba(251,191,36,.5);border-style:solid}.noc-editable.edited::after{content:"\25cf";position:absolute;top:-6px;right:-6px;width:8px;height:8px;background:#f59e0b;border-radius:50%;border:1.5px solid var(--bg-card,#fff);pointer-events:none;z-index:1}
+.noc-editable.edited{position:relative;background:rgba(251,191,36,.08);border-bottom:1px solid rgba(251,191,36,.5)}.noc-editable.edited::after{content:"\25cf";position:absolute;top:-6px;right:-6px;width:8px;height:8px;background:#f59e0b;border-radius:50%;border:1.5px solid var(--bg-card,#fff);pointer-events:none;z-index:1}
 
 
 
@@ -683,7 +683,10 @@
 .pdf-loading-progress-bar{height:100%;background:#fff;border-radius:2px;transition:width .3s ease;width:0%}
 .pdf-loading-count{color:rgba(255,255,255,0.9);font-size:12px;font-weight:600;margin-top:6px;display:none}
 .pdf-loading-count.show{display:block}
-</style>
+
+                    /* Removed ugly responsive button stacking */
+                </style>
+
 
 </head>
 
@@ -1133,10 +1136,11 @@
                             <div class="dropdown-sep"></div>
                             <button id="bulkOcmUndoBtn" onclick="closeAllDropdowns();undoBulkOCMEdit()" disabled title="Undo (Ctrl+Z)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 0 0 2.13-9.36L1 10"/></svg>Undo<span id="bulkOcmUndoCount" class="undo-redo-count"></span></button>
                             <button id="bulkOcmRedoBtn" onclick="closeAllDropdowns();redoBulkOCMEdit()" disabled title="Redo (Ctrl+Y)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.13-9.36L23 10"/></svg>Redo<span id="bulkOcmRedoCount" class="undo-redo-count"></span></button>
-                            <div class="dropdown-sep"></div>
-                            <button onclick="closeAllDropdowns();downloadAllBulkOCMs()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download All</button>
+
                         </div>
                     </div>
+
+                    <button onclick="downloadAllBulkOCMs()" style="padding:6px 14px;border:1px solid var(--brand,#1a237e);border-radius:6px;background:var(--brand,#1a237e);color:#fff;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg>Download All</button>
 
                     <button onclick="downloadCurrentBulkOCMPDF()" style="padding:6px 14px;border:1px solid var(--success,#2e7d32);border-radius:6px;background:var(--success,#2e7d32);color:#fff;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:4px">Download PDF</button>
 
@@ -1535,10 +1539,14 @@
                         <div class="action-dropdown">
                             <button onclick="closeAllDropdowns();resetBulkNOCFields()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Reset</button>
                             <button onclick="closeAllDropdowns();showDiffView()" title="Show changes comparison"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M21 3l-7 7"/><path d="M3 3l7 7"/></svg>Changes</button>
-                            <div class="dropdown-sep"></div>
-                            <button onclick="closeAllDropdowns();downloadAllBulkNOCs()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download All</button>
+
                         </div>
                     </div>
+                    <button class="btn-brand btn-sm" onclick="downloadAllBulkNOCs()" style="background:var(--brand,#1a237e);color:#fff;border-color:var(--brand,#1a237e)">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg>
+                        Download All
+                    </button>
+
                     <button class="btn-success btn-sm" onclick="downloadCurrentBulkNOCPDF()">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                         Download PDF
@@ -2977,55 +2985,43 @@ function generateNOC(){
 
     function h(text){return escHtml(String(text||''));}
 
-const html=`<div class="noc-exhibit">${h(exhibit)}</div>
-
-<div class="noc-date">Date: ${h(formattedDate)}.</div>
-
-<div class="noc-salutation">TO WHOM SO EVER IT MAY CONCERN</div>
-
-<div class="noc-body">
-
-<p contenteditable="true" class="noc-editable">I, ${h(d.ownerName)}, ${h(d.designation)} of the ${h(d.hotelName)} wish to inform all OTA partners, that I have appointed M/s ${h(d.companyName)} to manage our distribution of Inventory, rates &amp; hotel information on Online sales channels in India.</p>
-
-<p contenteditable="true" class="noc-editable">All booking, confirmations, reconfirmations, updating information, receiving &amp; settlement of payments, cancellations &amp; refunds will be managed by M/s ${h(d.companyName)} on Online sales channels in India.</p>
-
-<p contenteditable="true" class="noc-editable">I shall inform the OTA partner with formal written notification on OTA partner registered email or mailing address, if in future we wish to discontinue our management contract with M/s ${h(d.companyName)} on Online sales channels in India.</p>
-
+const html=`<div style="font-family: 'Times New Roman', Times, serif; color: #000; font-size: 11pt; line-height: 1.5;">
+<div style="margin-bottom: 24px;">
+    <div style="margin-bottom: 3px;"><b>Name of the distribution (appointed) company:</b> <span class="noc-editable" contenteditable="true" data-field="companyName">${h(d.companyName)}</span></div>
+    <div style="margin-bottom: 3px;"><b>Name of the owner:</b> <span class="noc-editable" contenteditable="true" data-field="companyName">${h(d.companyName)}</span></div>
+    <div style="margin-bottom: 3px;"><b>Phone:</b> <span class="noc-editable" contenteditable="true" data-field="companyPhone">${h(d.companyPhone)}</span></div>
+    <div style="margin-bottom: 3px;"><b>Email:</b> <span class="noc-editable" contenteditable="true" data-field="companyEmail">${h(d.companyEmail)}</span></div>
+    <div style="margin-bottom: 3px;"><b>Website:</b> <span class="noc-editable" contenteditable="true" data-field="companyWebsite">${h(d.companyWebsite)}</span></div>
 </div>
 
+<div style="text-align: center; font-weight: bold; margin-bottom: 12px; font-size: 11pt; letter-spacing: 1px;">${h(exhibit)}</div>
 
+<div style="margin-bottom: 12px;">Date: ${h(formattedDate)}.</div>
 
-<div class="noc-detail-row"><span class="noc-detail-label">Name of the distribution (appointed) company:</span><span class="noc-detail-value noc-editable" contenteditable="true" data-field="companyName">${h(d.companyName)}</span></div>
+<div style="text-align: center; font-weight: bold; text-decoration: underline; margin-bottom: 14px;">TO WHOM SO EVER IT MAY CONCERN</div>
 
-<div class="noc-detail-row"><span class="noc-detail-label">Phone:</span><span class="noc-detail-value noc-editable" contenteditable="true" data-field="companyPhone">${h(d.companyPhone)}</span></div>
+<p contenteditable="true" class="noc-editable" style="text-align: justify; margin: 0 0 10px 0;">I, ${h(d.ownerName)}, Owner of the ${h(d.hotelName)} wish to inform all OTA partners, that I have appointed M/s ${h(d.companyName)} to manage our distribution of Inventory, rates &amp; hotel information on Online sales channels in India.</p>
 
-<div class="noc-detail-row"><span class="noc-detail-label">Email:</span><span class="noc-detail-value noc-editable" contenteditable="true" data-field="companyEmail">${h(d.companyEmail)}</span></div>
+<p contenteditable="true" class="noc-editable" style="text-align: justify; margin: 0 0 10px 0;">All booking, confirmations, reconfirmations, updating information, receiving &amp; settlement of payments, cancellations &amp; refunds will be managed by M/s ${h(d.companyName)} on Online sales channels in India.</p>
 
-<div class="noc-detail-row"><span class="noc-detail-label">Website:</span><span class="noc-detail-value noc-editable" contenteditable="true" data-field="companyWebsite">${h(d.companyWebsite)}</span></div>
+<p contenteditable="true" class="noc-editable" style="text-align: justify; margin: 0 0 16px 0;">I shall inform the OTA partner with formal written notification on OTA partner registered email or mailing address, if in future we wish to discontinue our management contract with M/s ${h(d.companyName)} on Online sales channels in India.</p>
 
+<div style="margin-bottom: 24px;">
+    <div style="margin-bottom: 3px;"><b>Name of Hotel:</b> <span class="noc-editable" contenteditable="true" data-field="hotelName">${h(d.hotelName)}</span></div>
+    <div style="margin-bottom: 3px;"><b>Address of Hotel:</b> <span class="noc-editable" contenteditable="true" data-field="address">${h(d.address)}</span></div>
+    <div style="margin-bottom: 3px;"><b>Name of Hotel Company:</b> <span class="noc-editable" contenteditable="true" data-field="hotelCompany">${h(d.hotelCompany)}</span></div>
+    <div style="margin-bottom: 3px;"><b>Designation (Person Signing the NOC):</b> <span class="noc-editable" contenteditable="true" data-field="designation">${h(d.designation)}</span></div>
+    <div style="margin-bottom: 3px;"><b>Name (Person signing the NOC):</b> <span class="noc-editable" contenteditable="true" data-field="ownerName">${h(d.ownerName)}</span></div>
+    <div style="margin-bottom: 3px;"><b>Mobile:</b> <span class="noc-editable" contenteditable="true" data-field="mobile">${h(d.mobile)}</span></div>
+    <div style="margin-bottom: 3px;"><b>Phone Landline:</b> <span class="noc-editable" contenteditable="true" data-field="phone">${h(d.phone||d.mobile)}</span></div>
+    <div style="margin-bottom: 3px;"><b>Email:</b> <span class="noc-editable" contenteditable="true" data-field="email">${h(d.email)}</span></div>
+    <div style="margin-bottom: 3px;"><b>Website:</b> <span class="noc-editable" contenteditable="true" data-field="website">${h(d.website)}</span></div>
+    <div style="margin-bottom: 3px;"><b>Property Latitude:</b> <span class="noc-editable" contenteditable="true" data-field="lat">${h(d.lat)}</span></div>
+    <div style="margin-bottom: 3px;"><b>Property Longitude:</b> <span class="noc-editable" contenteditable="true" data-field="long">${h(d.long)}</span></div>
+</div>
 
-
-<div class="noc-detail-row"><span class="noc-detail-label">Name of Hotel:</span><span class="noc-detail-value noc-editable" contenteditable="true" data-field="hotelName">${h(d.hotelName)}</span></div>
-
-<div class="noc-detail-row"><span class="noc-detail-label">Address of Hotel:</span><span class="noc-detail-value noc-editable" contenteditable="true" data-field="address">${h(d.address)}</span></div>
-
-<div class="noc-detail-row"><span class="noc-detail-label">Name of Hotel Company:</span><span class="noc-detail-value noc-editable" contenteditable="true" data-field="hotelCompany">${h(d.hotelCompany)}</span></div>
-
-<div class="noc-detail-row"><span class="noc-detail-label">Designation (Person Signing the NOC):</span><span class="noc-detail-value noc-editable" contenteditable="true" data-field="designation">${h(d.designation)}</span></div>
-
-<div class="noc-detail-row"><span class="noc-detail-label">Name (Person signing the NOC):</span><span class="noc-detail-value noc-editable" contenteditable="true" data-field="ownerName">${h(d.ownerName)}</span></div>
-
-<div class="noc-detail-row"><span class="noc-detail-label">Mobile:</span><span class="noc-detail-value noc-editable" contenteditable="true" data-field="mobile">${h(d.mobile)}</span></div>
-
-<div class="noc-detail-row"><span class="noc-detail-label">Phone Landline:</span><span class="noc-detail-value noc-editable" contenteditable="true" data-field="phone">${h(d.phone||d.mobile)}</span></div>
-
-<div class="noc-detail-row"><span class="noc-detail-label">Email:</span><span class="noc-detail-value noc-editable" contenteditable="true" data-field="email">${h(d.email)}</span></div>
-
-<div class="noc-detail-row"><span class="noc-detail-label">Website:</span><span class="noc-detail-value noc-editable" contenteditable="true" data-field="website">${h(d.website)}</span></div>
-
-<div class="noc-detail-row"><span class="noc-detail-label">Property Latitude:</span><span class="noc-detail-value noc-editable" contenteditable="true" data-field="lat">${h(d.lat)}</span></div>
-
-<div class="noc-detail-row"><span class="noc-detail-label">Property Longitude:</span><span class="noc-detail-value noc-editable" contenteditable="true" data-field="long">${h(d.long)}</span></div>`;
+<div style="margin-top: 16px; border-top: 1px solid #000;"></div>
+</div>`;
 
 document.getElementById('nocPreview').innerHTML=html;
 
@@ -3448,147 +3444,92 @@ document.addEventListener('DOMContentLoaded',()=>{
         dz.addEventListener('dragleave',()=>dz.classList.remove('dragover'));
 
         dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('dragover');const file=e.dataTransfer.files[0];if(file&&file.name.endsWith('.csv')){const input=document.getElementById('nocCsvFile');const dt=new DataTransfer();dt.items.add(file);input.files=dt.files;handleNOCFileSelect(input)}else{showToast('Please upload a CSV file')}});
-
     }
-
 });
 
-
-
 // === Bulk NOC Preview State & Functions ===
-
 let bulkNocDataList = [];
-
 let bulkNocIndex = 0;
 
-
-
 function buildBulkNOCPreviewHTML(d) {
-
     const h = s => s ? String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;') : '';
-
     const dateObj = new Date(d.date);
+    const day = dateObj.getDate();
+    const suffix = (day === 1 || day === 21 || day === 31) ? 'st' : (day === 2 || day === 22) ? 'nd' : (day === 3 || day === 23) ? 'rd' : 'th';
+    const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const formattedDate = day + suffix + ' ' + monthNames[dateObj.getMonth()] + ' ' + dateObj.getFullYear();
+    return `<div style="font-family: 'Times New Roman', Times, serif; color: #000; font-size: 11pt; line-height: 1.5;">
 
-    const formattedDate = dateObj.getDate().toString().padStart(2,'0')+'th '+dateObj.toLocaleString('en-US',{month:'long'})+' '+dateObj.getFullYear();
+<div style="text-align: center; font-weight: bold; margin-bottom: 12px; font-size: 11pt; letter-spacing: 1px;">${h(d.exhibit || 'EXHIBIT - 1')}</div>
 
-    return `<div class="bulk-noc-hotel-tag">${h(d.hotelName)}</div>
+<div style="margin-bottom: 12px;">Date : ${h(formattedDate)}.</div>
 
-        <div style="font-size:13px;color:#6b7280;margin-bottom:20px">Date: ${h(formattedDate)}</div>
+<div style="text-align: center; font-weight: bold; text-decoration: underline; margin-bottom: 14px;">TO WHOM SO EVER IT MAY CONCERN</div>
 
-        <div style="text-align:center;font-weight:700;font-size:16px;margin:24px 0 16px;text-decoration:underline">TO WHOM SO EVER IT MAY CONCERN</div>
+<p contenteditable="true" class="noc-editable" style="text-align: justify; margin: 0 0 10px 0;">I, ${h(d.ownerName)}, Owner of the ${h(d.hotelName)} wish to inform all OTA partners, that I have appointed M/s ${h(d.companyName||'Travelstack Tech Limited')} to manage our distribution of Inventory, rates &amp; hotel information on Online sales channels in India.</p>
 
-        <div class="noc-body">
+<p contenteditable="true" class="noc-editable" style="text-align: justify; margin: 0 0 10px 0;">All booking, confirmations, reconfirmations, updating information, receiving &amp; settlement of payments, cancellations &amp; refunds will be managed by M/s ${h(d.companyName||'Travelstack Tech Limited')} on Online sales channels in India.</p>
 
-            <p>I, <span class="noc-editable" contenteditable="true">${h(d.ownerName)}</span>, <span class="noc-editable" contenteditable="true">${h(d.designation)}</span> of the <span class="noc-editable" contenteditable="true">${h(d.hotelName)}</span> wish to inform all OTA partners, that I have appointed M/s <span class="noc-editable" contenteditable="true">${h(d.companyName)}</span> to manage our distribution of Inventory, rates & hotel information on Online sales channels in India.</p>
+<p contenteditable="true" class="noc-editable" style="text-align: justify; margin: 0 0 16px 0;">I shall inform the OTA partner with formal written notification on OTA partner registered email or mailing address, if in future we wish to discontinue our management contract with M/s ${h(d.companyName||'Travelstack Tech Limited')} on Online sales channels in India.</p>
 
-            <p>All booking, confirmations, reconfirmations, updating information, receiving & settlement of payments, cancellations & refunds will be managed by M/s <span class="noc-editable" contenteditable="true">${h(d.companyName)}</span> on Online sales channels in India.</p>
+<div style="display: flex; margin-top: 24px;">
+    <div style="width: 44%; padding-right: 10px;">
+        <div style="margin-bottom: 3px; font-weight: bold;">Name of the distribution (appointed) company :</div>
+        <div style="margin-bottom: 3px;" class="noc-editable" contenteditable="true" data-field="companyName">${h(d.companyName||'Travelstack Tech Limited')}</div>
+        <div style="margin-bottom: 3px;"><b>Name of the owner:</b> <span class="noc-editable" contenteditable="true" data-field="companyName">${h(d.companyName||'Travelstack Tech Limited')}</span></div>
+        <div style="margin-bottom: 3px;"><b>Phone :</b> <span class="noc-editable" contenteditable="true" data-field="companyPhone">${h(d.companyPhone)}</span></div>
+        <div style="margin-bottom: 3px;"><b>Email :</b> <span class="noc-editable" contenteditable="true" data-field="companyEmail">${h(d.companyEmail)}</span></div>
+        <div style="margin-bottom: 3px;"><b>Website :</b> <span class="noc-editable" contenteditable="true" data-field="companyWebsite">${h(d.companyWebsite)}</span></div>
+    </div>
+    
+    <div style="width: 56%;">
+        <div style="margin-bottom: 3px;"><b>Name of Hotel :</b> <span class="noc-editable" contenteditable="true" data-field="hotelName">${h(d.hotelName)}</span></div>
+        <div style="margin-bottom: 3px;"><b>Address of Hotel :</b> <span class="noc-editable" contenteditable="true" data-field="address">${h(d.address)}</span></div>
+        <div style="margin-bottom: 3px;"><b>Name of Hotel Company :</b> <span class="noc-editable" contenteditable="true" data-field="hotelCompany">${h(d.hotelCompany)}</span></div>
+        <div style="margin-bottom: 3px;"><b>Designation (Person Signing the NOC) :</b> <span class="noc-editable" contenteditable="true" data-field="designation">${h(d.designation||'Proprietor')}</span></div>
+        <div style="margin-bottom: 3px;"><b>Name (Person signing the NOC) :</b> <span class="noc-editable" contenteditable="true" data-field="ownerName">${h(d.ownerName)}</span></div>
+        <div style="margin-bottom: 3px;"><b>Mobile :</b> <span class="noc-editable" contenteditable="true" data-field="mobile">${h(d.mobile)}</span></div>
+        <div style="margin-bottom: 3px;"><b>Phone Landline :</b> <span class="noc-editable" contenteditable="true" data-field="phone">${h(d.phone||d.mobile)}</span></div>
+        <div style="margin-bottom: 3px;"><b>Email :</b> <span class="noc-editable" contenteditable="true" data-field="email">${h(d.email)}</span></div>
+        <div style="margin-bottom: 3px;"><b>Website :</b> <span class="noc-editable" contenteditable="true" data-field="website">${h(d.website||'NA')}</span></div>
+        <div style="margin-bottom: 3px;"><b>Property Latitude :</b> <span class="noc-editable" contenteditable="true" data-field="lat">${h(d.lat)}</span></div>
+        <div style="margin-bottom: 3px;"><b>Property Longitude :</b> <span class="noc-editable" contenteditable="true" data-field="long">${h(d.long)}</span></div>
+    </div>
+</div>
 
-            <p>I shall inform the OTA partner with formal written notification on OTA partner registered email or mailing address, if in future we wish to discontinue our management contract with M/s <span class="noc-editable" contenteditable="true">${h(d.companyName)}</span> on Online sales channels in India.</p>
-
-        </div>
-
-        <div style="margin-top:24px">
-
-            <div class="noc-detail-row"><span class="noc-detail-label">Name of the distribution company:</span><span class="noc-detail-value noc-editable" contenteditable="true">${h(d.companyName)}</span></div>
-
-            <div class="noc-detail-row"><span class="noc-detail-label">Phone:</span><span class="noc-detail-value noc-editable" contenteditable="true">${h(d.companyPhone)}</span></div>
-
-            <div class="noc-detail-row"><span class="noc-detail-label">Email:</span><span class="noc-detail-value noc-editable" contenteditable="true">${h(d.companyEmail)}</span></div>
-
-            <div class="noc-detail-row"><span class="noc-detail-label">Website:</span><span class="noc-detail-value noc-editable" contenteditable="true">${h(d.companyWebsite)}</span></div>
-
-        </div>
-
-        <div style="margin-top:20px">
-
-            <div class="noc-detail-row"><span class="noc-detail-label">Name of Hotel:</span><span class="noc-detail-value noc-editable" contenteditable="true">${h(d.hotelName)}</span></div>
-
-            <div class="noc-detail-row"><span class="noc-detail-label">Address of Hotel:</span><span class="noc-detail-value noc-editable" contenteditable="true">${h(d.address)}</span></div>
-
-            <div class="noc-detail-row"><span class="noc-detail-label">Name of Hotel Company:</span><span class="noc-detail-value noc-editable" contenteditable="true">${h(d.hotelCompany)}</span></div>
-
-            <div class="noc-detail-row"><span class="noc-detail-label">Designation:</span><span class="noc-detail-value noc-editable" contenteditable="true">${h(d.designation)}</span></div>
-
-            <div class="noc-detail-row"><span class="noc-detail-label">Name (Person signing):</span><span class="noc-detail-value noc-editable" contenteditable="true">${h(d.ownerName)}</span></div>
-
-            <div class="noc-detail-row"><span class="noc-detail-label">Mobile:</span><span class="noc-detail-value noc-editable" contenteditable="true">${h(d.mobile)}</span></div>
-
-            <div class="noc-detail-row"><span class="noc-detail-label">Phone Landline:</span><span class="noc-detail-value noc-editable" contenteditable="true">${h(d.phone||d.mobile)}</span></div>
-
-            <div class="noc-detail-row"><span class="noc-detail-label">Email:</span><span class="noc-detail-value noc-editable" contenteditable="true">${h(d.email)}</span></div>
-
-            <div class="noc-detail-row"><span class="noc-detail-label">Website:</span><span class="noc-detail-value noc-editable" contenteditable="true">${h(d.website)}</span></div>
-
-            <div class="noc-detail-row"><span class="noc-detail-label">Property Latitude:</span><span class="noc-detail-value noc-editable" contenteditable="true">${h(d.lat)}</span></div>
-
-            <div class="noc-detail-row"><span class="noc-detail-label">Property Longitude:</span><span class="noc-detail-value noc-editable" contenteditable="true">${h(d.long)}</span></div>
-
-        </div>`;
-
+<div style="margin-top: 16px; border-top: 1px dashed #000;"></div>
+<div style="text-align: center; margin-top: 4px; font-weight: bold; letter-spacing: 2px;">------------------------------------------------------------------------</div>
+</div>`;
 }
-
-
 
 function renderBulkNOCPreview() {
-
     if (!bulkNocDataList.length) return;
-
     const d = bulkNocDataList[bulkNocIndex];
-
     document.getElementById('bulkNocPreviewContainer').innerHTML = buildBulkNOCPreviewHTML(d);
-
     document.getElementById('bulkNocCounter').textContent = (bulkNocIndex + 1) + ' / ' + bulkNocDataList.length;
-
     document.getElementById('bulkNocPrev').disabled = bulkNocIndex === 0;
-
     document.getElementById('bulkNocNext').disabled = bulkNocIndex === bulkNocDataList.length - 1;
-
 }
-
-
 
 function bulkNocPrev() {
-
     if (bulkNocIndex > 0) { bulkNocIndex--; renderBulkNOCPreview(); }
-
 }
-
-
 
 function bulkNocNext() {
-
     if (bulkNocIndex < bulkNocDataList.length - 1) { bulkNocIndex++; renderBulkNOCPreview(); }
-
 }
-
-
 
 function resetBulkNOCFields(){
-
     renderBulkNOCPreview();
-
     showToast('Fields reset to original values');
-
-
-
-    clearEditedIndicators();}
-
-
-
-function backToBulkNOC() {
-
-    initUndoRedo(); // Clear undo history on preview switch
-
-
-
-    document.getElementById('bulkNocPreviewPanel').style.display = 'none';
-
-    document.getElementById('nocCsvInfo').style.display = '';
-
+    clearEditedIndicators();
 }
 
-
-
+function backToBulkNOC() {
+    initUndoRedo(); // Clear undo history on preview switch
+    document.getElementById('bulkNocPreviewPanel').style.display = 'none';
+    document.getElementById('nocCsvInfo').style.display = '';
+}
 
 // === Shared bulk PDF download helper ===
 async function downloadBulkPDFs(config) {
@@ -3651,89 +3592,115 @@ async function downloadBulkPDFs(config) {
 }
 
 function generateNOCForPDF(doc, d) {
-    var mg = 20;
+    var pt2mm = function(pt) { return pt * (25.4 / 72); };
+    var mg = pt2mm(36); // ~12.7mm
+    var rightCol = pt2mm(266); // Right column X offset
     var pageWidth = 210;
     var bodyWidth = pageWidth - (mg * 2);
-    var y = 20;
-    function addDet(label, val) {
-        if (val) { doc.setFont('helvetica','bold'); doc.text(label + ': ', mg, y); doc.setFont('helvetica','normal'); doc.text(String(val), mg + 45, y); y += 5.5; }
-    }
-    // Company info header at top
-    doc.setFontSize(10);
-    doc.setFont('helvetica', 'bold');
-    doc.text('Name of the distribution (appointed) company:', mg, y);
-    doc.setFont('helvetica', 'normal');
-    doc.text(String(d.companyName || 'Travelstack Tech Limited'), mg + 75, y);
-    y += 6;
-    doc.setFont('helvetica', 'bold');
-    doc.text('Name of the owner:', mg, y);
-    doc.setFont('helvetica', 'normal');
-    doc.text(String(d.ownerName || ''), mg + 75, y);
-    y += 6;
-    doc.setFont('helvetica', 'bold');
-    doc.text('Phone:', mg, y);
-    doc.setFont('helvetica', 'normal');
-    doc.text(String(d.companyPhone || ''), mg + 75, y);
-    y += 6;
-    doc.setFont('helvetica', 'bold');
-    doc.text('Email:', mg, y);
-    doc.setFont('helvetica', 'normal');
-    doc.text(String(d.companyEmail || ''), mg + 75, y);
-    y += 6;
-    doc.setFont('helvetica', 'bold');
-    doc.text('Website:', mg, y);
-    doc.setFont('helvetica', 'normal');
-    doc.text(String(d.companyWebsite || ''), mg + 75, y);
-    y += 14;
-    // Exhibit
-    doc.setFontSize(10);
-    doc.setFont('helvetica', 'bold');
-    doc.text(d.exhibit || 'EXHIBIT-1', pageWidth / 2, y, {align: 'center'});
-    y += 12;
-    // Date
+    
+    doc.setTextColor(0, 0, 0);
+    doc.setFont('times', 'normal');
+    doc.setFontSize(11);
+
+    // --- EXHIBIT-1 (centered, bold) ---
+    doc.setFont('times', 'bold');
+    doc.text(d.exhibit || 'EXHIBIT - 1', pageWidth / 2, pt2mm(38), {align: 'center'});
+    
+    // --- Date ---
+    var formattedDate = '';
     if (d.date) {
-        doc.setFont('helvetica', 'normal');
         var dateObj = new Date(d.date);
         var day = dateObj.getDate();
-        var suffix = (day === 1 || day === 21 || day === 31) ? 'st' : (day === 2 || day === 22) ? 'nd' : (day === 3 || day === 23) ? 'rd' : 'th';
-        var monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-        var formattedDate = day + suffix + ' ' + monthNames[dateObj.getMonth()] + ' ' + dateObj.getFullYear();
-        doc.text('Date: ' + formattedDate + '.', mg, y);
-        y += 12;
+        var suffix = (day===1||day===21||day===31)?'st':(day===2||day===22)?'nd':(day===3||day===23)?'rd':'th';
+        var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+        formattedDate = day + suffix + ' ' + months[dateObj.getMonth()] + ' ' + dateObj.getFullYear();
     }
-    // Salutation
-    doc.setFont('helvetica', 'bold');
-    doc.text('TO WHOM SO EVER IT MAY CONCERN', mg, y);
-    y += 12;
-    // Body paragraph 1
-    doc.setFont('helvetica', 'normal');
-    var p1 = 'I, ' + (d.ownerName || '') + ', Owner of the ' + (d.hotelName || '') + ' wish to inform all OTA partners, that I have appointed M/s ' + (d.companyName || '') + ' to manage our distribution of Inventory, rates & hotel information on Online sales channels in India.';
-    var l1 = doc.splitTextToSize(p1, bodyWidth);
-    doc.text(l1, mg, y);
-    y += l1.length * 5 + 8;
-    // Body paragraph 2
-    var p2 = 'All booking, confirmations, reconfirmations, updating information, receiving & settlement of payments, cancellations & refunds will be managed by M/s ' + (d.companyName || '') + ' on Online sales channels in India.';
-    var l2 = doc.splitTextToSize(p2, bodyWidth);
-    doc.text(l2, mg, y);
-    y += l2.length * 5 + 8;
-    // Body paragraph 3
-    var p3 = 'I shall inform the OTA partner with formal written notification on OTA partner registered email or mailing address, if in future we wish to discontinue our management contract with M/s ' + (d.companyName || '') + ' on Online sales channels in India.';
-    var l3 = doc.splitTextToSize(p3, bodyWidth);
-    doc.text(l3, mg, y);
-    y += l3.length * 5 + 10;
-    // Flat details list
-    addDet('Name of Hotel', d.hotelName);
-    addDet('Address of Hotel', d.address);
-    addDet('Name of Hotel Company', d.hotelCompany || d.hotelName);
-    addDet('Designation (Person Signing the NOC)', d.designation);
-    addDet('Name (Person signing the NOC)', d.ownerName);
-    addDet('Mobile', d.mobile);
-    addDet('Phone Landline', d.phone || d.mobile);
-    addDet('Email', d.email);
-    addDet('Website', d.website);
-    addDet('Property Latitude', d.lat);
-    addDet('Property Longitude', d.long);
+    doc.setFont('times', 'normal');
+    doc.text('Date : ' + formattedDate + '.', mg, pt2mm(62));
+    
+    // --- TO WHOM SO EVER IT MAY CONCERN (centered, bold, underlined) ---
+    doc.setFont('times', 'bold');
+    var titleText = 'TO WHOM SO EVER IT MAY CONCERN';
+    doc.text(titleText, pageWidth / 2, pt2mm(87), {align: 'center'});
+    var titleW = doc.getTextWidth(titleText);
+    doc.setLineWidth(0.3);
+    doc.line(pageWidth/2 - titleW/2, pt2mm(87) + 1.2, pageWidth/2 + titleW/2, pt2mm(87) + 1.2);
+    
+    // --- Body paragraphs (justified) ---
+    doc.setFont('times', 'normal');
+    var yRef = pt2mm(111);
+    var lineH = pt2mm(15);
+    var paraGap = pt2mm(9);
+    
+    function printPara(text) {
+        var lines = doc.splitTextToSize(text, bodyWidth);
+        doc.text(lines, mg, yRef, {maxWidth: bodyWidth, align: 'justify'});
+        yRef += lines.length * lineH + paraGap;
+    }
+
+    printPara('I, ' + (d.ownerName||'') + ', Owner of the ' + (d.hotelName||'') + ' wish to inform all OTA partners, that I have appointed M/s ' + (d.companyName||'Travelstack Tech Limited') + ' to manage our distribution of Inventory, rates & hotel information on Online sales channels in India.');
+    printPara('All booking, confirmations, reconfirmations, updating information, receiving & settlement of payments, cancellations & refunds will be managed by M/s ' + (d.companyName||'Travelstack Tech Limited') + ' on Online sales channels in India.');
+    printPara('I shall inform the OTA partner with formal written notification on OTA partner registered email or mailing address, if in future we wish to discontinue our management contract with M/s ' + (d.companyName||'Travelstack Tech Limited') + ' on Online sales channels in India.');
+
+    // --- Footer 2 Columns ---
+    var yLeft = pt2mm(258);
+    var yRight = pt2mm(258);
+    var colLineH = pt2mm(12.5);
+
+    function printField(label, value, xPos, currentY) {
+        doc.setFont('times', 'bold');
+        var lw = doc.getTextWidth(label);
+        doc.text(label, xPos, currentY);
+        doc.setFont('times', 'normal');
+        var valStr = String(value || '');
+        var remW = pageWidth - xPos - pt2mm(36) - lw;
+        if (doc.getTextWidth(valStr) <= remW) {
+            doc.text(valStr, xPos + lw, currentY);
+            return currentY + colLineH;
+        } else {
+            var lines = doc.splitTextToSize(valStr, remW);
+            for (var i = 0; i < lines.length; i++) {
+                if (i===0) doc.text(lines[i], xPos + lw, currentY);
+                else { currentY += colLineH; doc.text(lines[i], xPos, currentY); }
+            }
+            return currentY + colLineH;
+        }
+    }
+
+    // Left Column
+    var companyName = d.companyName || 'Travelstack Tech Limited';
+    doc.setFont('times', 'bold');
+    doc.text('Name of the distribution (appointed) company :', mg, yLeft);
+    yLeft += colLineH;
+    doc.setFont('times', 'normal');
+    doc.text(companyName, mg, yLeft);
+    yLeft += colLineH;
+    yLeft = printField('Name of the owner: ', companyName, mg, yLeft);
+    yLeft = printField('Phone : ', d.companyPhone || '', mg, yLeft);
+    yLeft = printField('Email : ', d.companyEmail || '', mg, yLeft);
+    yLeft = printField('Website : ', d.companyWebsite || '', mg, yLeft);
+
+    // Right Column
+    yRight = printField('Name of Hotel : ', d.hotelName || '', rightCol, yRight);
+    yRight = printField('Address of Hotel : ', d.address || '', rightCol, yRight);
+    yRight = printField('Name of Hotel Company : ', d.hotelCompany || '', rightCol, yRight);
+    yRight = printField('Designation (Person Signing the NOC) : ', d.designation || 'Proprietor', rightCol, yRight);
+    yRight = printField('Name (Person signing the NOC) : ', d.ownerName || '', rightCol, yRight);
+    yRight = printField('Mobile : ', d.mobile || '', rightCol, yRight);
+    yRight = printField('Phone Landline : ', d.phone || d.mobile || '', rightCol, yRight);
+    yRight = printField('Email : ', d.email || '', rightCol, yRight);
+    yRight = printField('Website : ', d.website || 'NA', rightCol, yRight);
+    yRight = printField('Property Latitude : ', d.lat || '', rightCol, yRight);
+    yRight = printField('Property Longitude : ', d.long || '', rightCol, yRight);
+    
+    // Add missing dashes line at the end
+    var endY = Math.max(yLeft, yRight) + pt2mm(10);
+    doc.setFont('times', 'bold');
+    doc.text('----------------------------------------------------------------------------------------------------------------', pageWidth / 2, endY, {align: 'center'});
 }
+
+
+
 
 
 function snapshotEditableState() {
@@ -4334,261 +4301,31 @@ try{
 function downloadNOCPDF(){
 showLoading("Generating NOC PDF...");
 try{
-
-
     var {jsPDF} = window.jspdf;
-
     var doc = new jsPDF();
-
+    var d = {
+        hotelName: document.getElementById('nocHotelName').value.trim(),
+        address: document.getElementById('nocAddress').value.trim(),
+        hotelCompany: document.getElementById('nocHotelCompany').value.trim() || document.getElementById('nocHotelName').value.trim(),
+        lat: document.getElementById('nocLat').value.trim(),
+        long: document.getElementById('nocLong').value.trim(),
+        ownerName: document.getElementById('nocOwnerName').value.trim(),
+        designation: document.getElementById('nocDesignation').value.trim() || 'Proprietor',
+        mobile: document.getElementById('nocMobile').value.trim(),
+        phone: document.getElementById('nocPhone').value.trim(),
+        email: document.getElementById('nocEmail').value.trim(),
+        website: document.getElementById('nocWebsite').value.trim() || 'NA',
+        companyName: document.getElementById('nocCompanyName').value.trim() || 'Travelstack Tech Limited',
+        companyPhone: document.getElementById('nocCompanyPhone').value.trim(),
+        companyEmail: document.getElementById('nocCompanyEmail').value.trim(),
+        companyWebsite: document.getElementById('nocCompanyWebsite').value.trim(),
+        date: document.getElementById('nocDate').value,
+        exhibit: document.getElementById('nocExhibit').value.trim() || 'EXHIBIT-1'
+    };
     var mg = 20;
-
-    var pageWidth = 210;
-
-    var bodyWidth = pageWidth - (mg * 2);
-
-    var y = 20;
-
-
-
-    doc.setFontSize(14);
-
-    doc.setFont('helvetica', 'bold');
-
-    doc.text('NO OBJECTION CERTIFICATE', pageWidth / 2, y, {align: 'center'});
-
-    y += 10;
-
-
-
-    var exhibit = document.getElementById('nocExhibit').value || 'EXHIBIT-1';
-
-    doc.setFontSize(10);
-
-    doc.setFont('helvetica', 'bold');
-
-    doc.text(exhibit, pageWidth / 2, y, {align: 'center'});
-
-    y += 12;
-
-
-
-    var nocDate = document.getElementById('nocDate').value;
-
-    if(nocDate){
-
-        var d = new Date(nocDate);
-
-        var dateStr = d.getDate().toString().padStart(2,'0') + '/' + (d.getMonth()+1).toString().padStart(2,'0') + '/' + d.getFullYear();
-
-        doc.setFontSize(10);
-
-        doc.setFont('helvetica', 'normal');
-
-        doc.text('Date: ' + dateStr, mg, y);
-
-        y += 12;
-
-    }
-
-
-
-    doc.setFontSize(10);
-
-    doc.setFont('helvetica', 'bold');
-
-    doc.text('To Whom It May Concern,', mg, y);
-
-    y += 10;
-
-
-
-    var hotelName = document.getElementById('nocHotelName').value || '';
-
-    var hotelAddress = document.getElementById('nocAddress').value || '';
-
-    var hotelCompany = document.getElementById('nocHotelCompany').value || hotelName;
-
-    var lat = document.getElementById('nocLat').value || '';
-
-    var long_ = document.getElementById('nocLong').value || '';
-
-    var ownerName = document.getElementById('nocOwnerName').value || '';
-
-    var designation = document.getElementById('nocDesignation').value || '';
-
-    var mobile = document.getElementById('nocMobile').value || '';
-
-    var phone = document.getElementById('nocPhone').value || '';
-
-    var email = document.getElementById('nocEmail').value || '';
-
-    var website = document.getElementById('nocWebsite').value || '';
-
-    var companyName = document.getElementById('nocCompanyName').value || '';
-
-    var companyPhone = document.getElementById('nocCompanyPhone').value || '';
-
-    var companyEmail = document.getElementById('nocCompanyEmail').value || '';
-
-    var companyWebsite = document.getElementById('nocCompanyWebsite').value || '';
-
-
-
-    doc.setFont('helvetica', 'normal');
-
-    doc.setFontSize(10);
-
-
-
-    var p1 = 'I, the undersigned, ' + ownerName + ', ' + designation + ' of ' + hotelName + ', located at ' + hotelAddress + (lat ? ', GPS Coordinates: ' + lat + ', ' + long_ : '') + ', do hereby certify that I have no objection to ' + companyName + ' (including but not limited to their brands such as FabHotels) for the listing and distribution of room inventory and rates of my property on various Online Travel Agencies (OTAs) and other distribution channels.';
-
-    var l1 = doc.splitTextToSize(p1, bodyWidth);
-
-    doc.text(l1, mg, y);
-
-    y += l1.length * 5 + 5;
-
-
-
-    var p2 = 'I further authorize ' + companyName + ' to manage the online distribution of my property including but not limited to: listing on OTAs, managing rates and inventory, responding to guest queries, and managing reviews and ratings across platforms.';
-
-    var l2 = doc.splitTextToSize(p2, bodyWidth);
-
-    doc.text(l2, mg, y);
-
-    y += l2.length * 5 + 5;
-
-
-
-    var p3 = 'This authorization is valid from the date of this letter and shall remain in effect until revoked in writing by either party.';
-
-    var l3 = doc.splitTextToSize(p3, bodyWidth);
-
-    doc.text(l3, mg, y);
-
-    y += l3.length * 5 + 10;
-
-
-
-    doc.setFont('helvetica', 'bold');
-
-    doc.setFontSize(11);
-
-    doc.text('Property Details:', mg, y);
-
-    y += 7;
-
-    doc.setFont('helvetica', 'normal');
-
-    doc.setFontSize(10);
-
-
-
-    function addDetail(label, value){
-
-        if(value){
-
-            doc.setFont('helvetica', 'bold');
-
-            doc.text(label + ': ', mg, y);
-
-            doc.setFont('helvetica', 'normal');
-
-            doc.text(value, mg + 45, y);
-
-            y += 5.5;
-
-        }
-
-    }
-
-    addDetail('Hotel Name', hotelName);
-
-    addDetail('Company Name', hotelCompany);
-
-    addDetail('Address', hotelAddress);
-
-    addDetail('Latitude', lat);
-
-    addDetail('Longitude', long_);
-
-    addDetail('Owner', ownerName);
-
-    addDetail('Designation', designation);
-
-    addDetail('Mobile', mobile);
-
-    addDetail('Phone', phone);
-
-    addDetail('Email', email);
-
-    addDetail('Website', website);
-
-    y += 5;
-
-
-
-    doc.setFont('helvetica', 'bold');
-
-    doc.setFontSize(11);
-
-    doc.text('Distribution Company Details:', mg, y);
-
-    y += 7;
-
-    doc.setFont('helvetica', 'normal');
-
-    doc.setFontSize(10);
-
-    addDetail('Company', companyName);
-
-    addDetail('Phone', companyPhone);
-
-    addDetail('Email', companyEmail);
-
-    addDetail('Website', companyWebsite);
-
-    y += 10;
-
-
-
-    if(y > 250){ doc.addPage(); y = 20; }
-
-    doc.setFont('helvetica', 'normal');
-
-    doc.text('Sincerely,', mg, y);
-
-    y += 12;
-
-    doc.setFont('helvetica', 'bold');
-
-    doc.text(ownerName, mg, y);
-
-    y += 5;
-
-    doc.setFont('helvetica', 'normal');
-
-    if(designation) doc.text(designation, mg, y);
-
-    y += 5;
-
-    if(mobile) doc.text('Mobile: ' + mobile, mg, y);
-
-
-
-    doc.setFontSize(7);
-
-    doc.setTextColor(150,150,150);
-
-    doc.text('Generated by FabHotels OCM Generator', mg, 285);
-
-
-
-    doc.save('FabHotel ' + hotelName + ' NOC.pdf');
-
+    generateNOCForPDF(doc, d);
+    doc.save('FabHotel ' + d.hotelName + ' NOC.pdf');
     showToast('NOC PDF downloaded!');
-
-
 }finally{hideLoading()}
 }
 
