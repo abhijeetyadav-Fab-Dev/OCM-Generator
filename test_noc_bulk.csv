@@ -1,0 +1,4 @@
+hotelName,address,hotelCompany,ownerName,designation,mobile,phone,email,website,companyName,companyPhone,companyEmail,companyWebsite,lat,long
+Hotel Byland International,"12 MG Road, Connaught Place, New Delhi, Delhi 110001",Byland Hospitality Pvt Ltd,RAJESH KUMAR,Proprietor,9876543210,011-23456789,rajesh.hotel@gmail.com,NA,Travelstack Tech Limited,011-98765432,compliance@travelstack.in,www.travelstack.in,28.6315,77.2167
+Grand Palace Hotel,"456 MG Road, Bangalore, Karnataka 560001",Grand Palace Hotels,Suresh Patel,Proprietor,8765432109,080-12345678,info@grandpalace.com,www.grandpalace.com,Travelstack Tech Limited,7042424242,partnersupport@fabhotels.com,www.fabhotels.com,12.9716,77.5946
+Royal Orchid Suites,"78 Nehru Road, Juhu, Mumbai, Maharashtra 400049",Royal Orchid Hotels,Priya Mehta,Director,7654321098,022-87654321,connect@royalorchid.com,www.royalorchid.in,Travelstack Tech Limited,7042424242,partnersupport@fabhotels.com,www.fabhotels.com,19.1364,72.8296
